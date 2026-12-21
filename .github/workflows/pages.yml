@@ -25,6 +25,10 @@ jobs:
         run: |
           mkdir -p _site
           unzip -o site.zip -d _site
+          if [ ! -f _site/index.html ] && [ -f _site/site/index.html ]; then
+            cp -a _site/site/. _site/
+            rm -rf _site/site
+          fi
           ls -la _site
           test -f _site/index.html
       - uses: actions/upload-pages-artifact@v3
