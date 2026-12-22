@@ -1,0 +1,22 @@
+name: Rename Full54 archive
+on:
+  push:
+    paths:
+      - .github/workflows/rename-full54.yml
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename archive to root full38
+        run: |
+          mv -f full54-full38-site.zip full38-site.zip
+          sed -i 's/full54-full38-site.zip/full38-site.zip/' .github/workflows/pages.yml
+          rm .github/workflows/rename-full54.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace root full38 archive with Full54"
+          git push
