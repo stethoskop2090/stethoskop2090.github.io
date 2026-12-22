@@ -1,0 +1,21 @@
+name: Temporary rename full50
+on:
+  push:
+    paths:
+      - '.github/workflows/rename-full50.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename uploaded zip to full38-site.zip
+        run: |
+          test -f full50-full38-site.zip
+          mv -f full50-full38-site.zip full38-site.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A full38-site.zip full50-full38-site.zip
+          git commit -m "Full50: replace full38-site.zip"
+          git push
