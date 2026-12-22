@@ -1,0 +1,23 @@
+name: Rename Full49 zip
+on:
+  push:
+    paths:
+      - '.github/workflows/rename-full49.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename zip
+        run: |
+          ls -l full49-full38-site.zip full38-site.zip
+          mv -f full49-full38-site.zip full38-site.zip
+          ls -l full38-site.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A full38-site.zip full49-full38-site.zip
+          git commit -m 'Full49: full38-site.zip exakt ersetzen'
+          git push
