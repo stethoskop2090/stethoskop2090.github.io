@@ -1,0 +1,21 @@
+name: Rename Full40 zip
+on:
+  push:
+    paths:
+      - '.github/workflows/rename-full40.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace full38-site.zip with Full40 upload
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git mv -f full40-full38-site.zip full38-site.zip
+          git rm .github/workflows/rename-full40.yml
+          git commit -m 'Publish Full40 Akademie fix: replace full38-site.zip'
+          git push
