@@ -24,8 +24,8 @@ jobs:
       - name: Unzip site
         run: |
           mkdir -p _site
-          cat full62-full38-site.zip.000 full62-full38-site.zip.001 > full62-full38-site.zip
-          unzip -o full62-full38-site.zip -d _site
+          cat full63-full38-site.zip.000 full63-full38-site.zip.001 > full63-full38-site.zip
+          unzip -o full63-full38-site.zip -d _site
           if [ ! -f _site/index.html ] && [ -f _site/site/index.html ]; then
             cp -a _site/site/. _site/
             rm -rf _site/site
