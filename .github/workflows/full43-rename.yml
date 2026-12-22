@@ -1,0 +1,18 @@
+name: Full43 rename
+on:
+  push:
+    paths: [".github/workflows/full43-rename.yml"]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv full43-full38-site.zip full38-site.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Full43 Akademie QA fix device: rename to full38-site.zip"
+          git push
