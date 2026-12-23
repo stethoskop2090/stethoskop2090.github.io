@@ -24,8 +24,8 @@ jobs:
       - name: Unzip site
         run: |
           mkdir -p _site
-          cat full76-full38-site.zip.000 full76-full38-site.zip.001 full76-full38-site.zip.002 > full76-full38-site.zip
-          unzip -o full76-full38-site.zip -d _site
+          cat full77-full38-site.zip.000 full77-full38-site.zip.001 full77-full38-site.zip.002 > full77-full38-site.zip
+          unzip -o full77-full38-site.zip -d _site
           if [ ! -f _site/index.html ] && [ $(find _site -maxdepth 2 -name index.html | wc -l) -eq 1 ]; then
             inner=$(find _site -maxdepth 2 -name index.html -exec dirname {} \;)
             cp -a "$inner"/. _site/
