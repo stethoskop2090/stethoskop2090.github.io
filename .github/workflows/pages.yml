@@ -21,26 +21,26 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Unzip and audit Full88 site
+      - name: Unzip and audit Full89 site
         run: |
           set -euo pipefail
           mkdir -p _site
-          ls -l full88-full38-site.zip.000 full88-full38-site.zip.001
-          cat full88-full38-site.zip.000 full88-full38-site.zip.001 > full88-full38-site.zip
-          sha256sum full88-full38-site.zip
-          unzip -q -t full88-full38-site.zip
-          unzip -q -o full88-full38-site.zip -d _site
+          ls -l full89-full38-site.zip.000 full89-full38-site.zip.001
+          cat full89-full38-site.zip.000 full89-full38-site.zip.001 > full89-full38-site.zip
+          sha256sum full89-full38-site.zip
+          unzip -q -t full89-full38-site.zip
+          unzip -q -o full89-full38-site.zip -d _site
           if [ ! -f _site/index.html ]; then
             d=$(find _site -maxdepth 2 -name index.html | head -1 | xargs -r dirname)
             if [ -n "$d" ] && [ "$d" != "_site" ]; then cp -a "$d"/. _site/; fi
           fi
           test -f _site/index.html
-          rm -f _site/full88-full38-site.zip
+          rm -f _site/full89-full38-site.zip
           cp CNAME _site/CNAME 2>/dev/null || true
-          echo "Full88 audit files: $(find _site -type f | wc -l)"
-          echo "Full88 audit size: $(du -sh _site | cut -f1)"
-          echo "Full88 audit html: $(find _site -name '*.html' | wc -l)"
-          echo "Full88 audit top-level:"
+          echo "Full89 audit files: $(find _site -type f | wc -l)"
+          echo "Full89 audit size: $(du -sh _site | cut -f1)"
+          echo "Full89 audit html: $(find _site -name '*.html' | wc -l)"
+          echo "Full89 audit top-level:"
           ls _site | head -80 || true
       - uses: actions/upload-pages-artifact@v3
         with:
