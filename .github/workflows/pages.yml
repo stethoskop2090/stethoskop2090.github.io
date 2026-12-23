@@ -30,7 +30,7 @@ jobs:
           unzip -q /tmp/full104-full38-site.zip -d _site
           test -f _site/index.html
           grep -R -i -n 'full104' _site/index.html || true
-          ls -R _site | head -100
+          ls _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
