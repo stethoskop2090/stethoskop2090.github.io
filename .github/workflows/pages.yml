@@ -24,14 +24,10 @@ jobs:
       - name: Unzip site
         run: |
           mkdir -p _site
-          cat full73-full38-site.zip.000 full73-full38-site.zip.001 full73-full38-site.zip.002 > full73-full38-site.zip
-          unzip -o full73-full38-site.zip -d _site
-          if [ ! -f _site/index.html ] && [ -f _site/site/index.html ]; then
-            cp -a _site/site/. _site/
-            rm -rf _site/site
-          fi
-          ls -la _site
-          test -f _site/index.html
+          cat full74-full38-site.zip.000 full74-full38-site.zip.001 > full74-full38-site.zip
+          unzip -o full74-full38-site.zip -d _site
+          if [ ! -f _site/index.html ] && [ $(find _site -mindepth 1 -maxdepth 1 -type d | wc -l) -eq 1 ]; then d=$(find _site -mindepth 1 -maxdepth 1 -type d); cp -a "$d"/. _site/; rm -rf "$d"; fi
+          ls -la _site | head
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
