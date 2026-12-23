@@ -40,7 +40,7 @@ jobs:
           echo "Full82 audit files: $(find _site -type f | wc -l)"
           echo "Full82 audit size: $(du -sh _site | cut -f1)"
           echo "Full82 audit html: $(find _site -name '*.html' | wc -l)"
-          ls -la _site | head -50
+          find _site -maxdepth 1 -type f | sort
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
