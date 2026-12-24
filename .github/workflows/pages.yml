@@ -21,15 +21,21 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Unzip and audit Full113 site
+      - name: Unzip and audit Full114 site
         run: |
           set -euo pipefail
           mkdir -p _site
-          ls -l full113-full38-site.zip.000 full113-full38-site.zip.001
-          cat full113-full38-site.zip.000 full113-full38-site.zip.001 > /tmp/full113-full38-site.zip
-          unzip -q /tmp/full113-full38-site.zip -d _site
+          ls -l full114-full38-site.zip.000 full114-full38-site.zip.001
+          cat full114-full38-site.zip.000 full114-full38-site.zip.001 > /tmp/full114-full38-site.zip
+          unzip -q /tmp/full114-full38-site.zip -d _site
           test -f _site/index.html
-          grep -R -i -n 'full113' _site/index.html || true
+          grep -R -i -n 'full114' _site/index.html || true
+          echo "Audio directories inside _site:"
+          find _site -type d -iname '*audio*' -print | sort
+          echo "Audio files inside _site:"
+          find _site -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.opus' -o -iname '*.m4a' -o -iname '*.aac' -o -iname '*.flac' \) -print | sort | tee /tmp/audio-files.txt
+          echo "Audio file count: $(wc -l < /tmp/audio-files.txt)"
+          test -s /tmp/audio-files.txt
           ls _site
       - uses: actions/upload-pages-artifact@v3
         with:
