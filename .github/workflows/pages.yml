@@ -21,19 +21,24 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Unzip and audit Full115 site
+      - name: Unzip and audit Full116 site
         run: |
           set -euo pipefail
           mkdir -p _site
-          ls -l full115-full38-site.zip.000 full115-full38-site.zip.001
-          cat full115-full38-site.zip.000 full115-full38-site.zip.001 > /tmp/full115-full38-site.zip
-          unzip -q /tmp/full115-full38-site.zip -d _site
+          ls -l full116-full38-site.zip.000 full116-full38-site.zip.001
+          cat full116-full38-site.zip.000 full116-full38-site.zip.001 > /tmp/full116-full38-site.zip
+          unzip -q /tmp/full116-full38-site.zip -d _site
           test -f _site/index.html
-          grep -R -i -n 'full115' _site/index.html || true
+          grep -R -i -n 'full116' _site/index.html || true
+          echo "Lesson and style files inside _site:"
+          find _site -type f \( -iname '*lesson*' -o -iname '*.css' \) -print | sort | head -100 || true
+          echo "Lesson/style markers in index.html:"
+          grep -i -o -E 'lesson[a-z0-9_-]*|class="[^"]*(lesson|style)[^"]*"|<style|stylesheet' _site/index.html | sort | uniq -c | head -100 || true
           echo "Audio directories inside _site:"
           find _site -type d -iname '*audio*' -print | sort
           echo "Audio files inside _site:"
-          find _site -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.opus' -o -iname '*.m4a' -o -iname '*.aac' -o -iname '*.flac' \) -print | sort | tee /tmp/audio-files.txt
+          find _site -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.opus' -o -iname '*.m4a' \) -print | sort > /tmp/audio-files.txt
+          cat /tmp/audio-files.txt
           echo "Audio file count: $(wc -l < /tmp/audio-files.txt)"
           test -s /tmp/audio-files.txt
           ls _site
