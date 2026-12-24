@@ -21,15 +21,15 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Unzip and audit Full110 site
+      - name: Unzip and audit Full111 site
         run: |
           set -euo pipefail
           mkdir -p _site
-          ls -l full110-full38-site.zip.000 full110-full38-site.zip.001
-          cat full110-full38-site.zip.000 full110-full38-site.zip.001 > /tmp/full110-full38-site.zip
-          unzip -q /tmp/full110-full38-site.zip -d _site
+          ls -l full111-full38-site.zip.000 full111-full38-site.zip.001
+          cat full111-full38-site.zip.000 full111-full38-site.zip.001 > /tmp/full111-full38-site.zip
+          unzip -q /tmp/full111-full38-site.zip -d _site
           test -f _site/index.html
-          grep -R -i -n 'full110' _site/index.html || true
+          grep -R -i -n 'full111' _site/index.html || true
           ls _site
       - uses: actions/upload-pages-artifact@v3
         with:
