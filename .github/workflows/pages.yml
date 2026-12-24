@@ -21,15 +21,15 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Unzip and audit Full114 site
+      - name: Unzip and audit Full115 site
         run: |
           set -euo pipefail
           mkdir -p _site
-          ls -l full114-full38-site.zip.000 full114-full38-site.zip.001
-          cat full114-full38-site.zip.000 full114-full38-site.zip.001 > /tmp/full114-full38-site.zip
-          unzip -q /tmp/full114-full38-site.zip -d _site
+          ls -l full115-full38-site.zip.000 full115-full38-site.zip.001
+          cat full115-full38-site.zip.000 full115-full38-site.zip.001 > /tmp/full115-full38-site.zip
+          unzip -q /tmp/full115-full38-site.zip -d _site
           test -f _site/index.html
-          grep -R -i -n 'full114' _site/index.html || true
+          grep -R -i -n 'full115' _site/index.html || true
           echo "Audio directories inside _site:"
           find _site -type d -iname '*audio*' -print | sort
           echo "Audio files inside _site:"
