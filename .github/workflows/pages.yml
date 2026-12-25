@@ -21,15 +21,15 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Unzip and audit Full118 site
+      - name: Unzip and audit full119 site
         run: |
           set -euo pipefail
           mkdir -p _site
-          ls -l full118-full38-site.zip.000 full118-full38-site.zip.001
-          cat full118-full38-site.zip.000 full118-full38-site.zip.001 > /tmp/full118-full38-site.zip
-          unzip -q /tmp/full118-full38-site.zip -d _site
+          ls -l full119-full38-site.zip.000 full119-full38-site.zip.001
+          cat full119-full38-site.zip.000 full119-full38-site.zip.001 > /tmp/full119-full38-site.zip
+          unzip -q /tmp/full119-full38-site.zip -d _site
           test -f _site/index.html
-          grep -R -i -n 'full118' _site/index.html || true
+          grep -R -i -n 'full119' _site/index.html || true
           echo "Lesson and style files inside _site:"
           find _site -type f \( -iname '*lesson*' -o -iname '*.css' \) -print | sort | head -100 || true
           echo "Lesson/style markers in index.html:"
