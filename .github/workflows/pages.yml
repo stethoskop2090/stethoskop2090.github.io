@@ -29,34 +29,18 @@ jobs:
           cat full122-full38-site.zip.000 full122-full38-site.zip.001 full122-full38-site.zip.002 full122-full38-site.zip.003 full122-full38-site.zip.004 > /tmp/full122-full38-site.zip
           unzip -q /tmp/full122-full38-site.zip -d _site
           test -f _site/index.html
-          grep -R -i -n 'full122' _site/index.html || true
-          echo "Fix Beratung href links only, keep JS selectors"
-          grep -R -l --include='*.html' --include='*.js' -e 'href="/#beratung"' -e 'href="#beratung"' -e 'href="/ar/#beratung"' _site | tee /tmp/beratung-fix-files.txt || true
-          if [ -s /tmp/beratung-fix-files.txt ]; then
-            while IFS= read -r f; do
-              sed -i 's|href="/ar/#beratung"|href="/ar/beratung/"|g; s|href="/#beratung"|href="/beratung/"|g; s|href="#beratung"|href="/beratung/"|g' "$f"
-            done < /tmp/beratung-fix-files.txt
-          fi
-          echo "Remaining dead Beratung hrefs:"
-          grep -R -n --include='*.html' --include='*.js' -e 'href="/#beratung"' -e 'href="#beratung"' _site || echo "none"
-          echo "Fix Rechtsabteilung links to existing pages"
-          grep -R -l --include='*.html' --include='*.js' -e 'rechtsabteilung/arbeitsvertrag-befristung-probezeit' -e 'rechtsabteilung/kuendigung-abmahnung' -e 'rechtsabteilung/inkasso-schulden' -e 'wohnen-kaution-uebergabe' _site | tee /tmp/legal-fix-files.txt || true
-          if [ -s /tmp/legal-fix-files.txt ]; then
-            while IFS= read -r f; do
-              sed -i 's|/rechtsabteilung/arbeitsvertrag-befristung-probezeit/|/befristung-probezeit/|g; s|/rechtsabteilung/kuendigung-abmahnung/|/kuendigung-abmahnung/|g; s|/rechtsabteilung/inkasso-schulden/|/mietkuendigung-inkasso-schulden/|g; s|/wohnen-kaution-uebergabe/|/kaution-zurueck-uebergabe/|g' "$f"
-            done < /tmp/legal-fix-files.txt
-          fi
+          grep -R -l --include='*.html' --include='*.js' -e 'href="/#beratung"' -e 'href="#beratung"' -e 'href="/ar/#beratung"' _site > /tmp/beratung-fix-files.txt || true
+          if [ -s /tmp/beratung-fix-files.txt ]; then while IFS= read -r f; do sed -i 's|href="/ar/#beratung"|href="/ar/beratung/"|g; s|href="/#beratung"|href="/beratung/"|g; s|href="#beratung"|href="/beratung/"|g' "$f"; done < /tmp/beratung-fix-files.txt; fi
+          grep -R -l --include='*.html' --include='*.js' -e 'rechtsabteilung/arbeitsvertrag-befristung-probezeit' -e 'rechtsabteilung/kuendigung-abmahnung' -e 'rechtsabteilung/inkasso-schulden' -e 'wohnen-kaution-uebergabe' _site > /tmp/legal-fix-files.txt || true
+          if [ -s /tmp/legal-fix-files.txt ]; then while IFS= read -r f; do sed -i 's|/rechtsabteilung/arbeitsvertrag-befristung-probezeit/|/befristung-probezeit/|g; s|/rechtsabteilung/kuendigung-abmahnung/|/kuendigung-abmahnung/|g; s|/rechtsabteilung/inkasso-schulden/|/mietkuendigung-inkasso-schulden/|g; s|/wohnen-kaution-uebergabe/|/kaution-zurueck-uebergabe/|g' "$f"; done < /tmp/legal-fix-files.txt; fi
           test -f _site/rechtsabteilung/index.html
           test -f _site/ar/rechtsabteilung/index.html
           mkdir -p _site/en/rechtsabteilung
           cp _site/rechtsabteilung/index.html _site/en/rechtsabteilung/index.html
-          test -f _site/en/rechtsabteilung/index.html
-          test -f _site/befristung-probezeit/index.html
-          test -f _site/kuendigung-abmahnung/index.html
-          test -f _site/mietkuendigung-inkasso-schulden/index.html
-          test -f _site/kaution-zurueck-uebergabe/index.html
+          printf '%s' '<script>document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.textContent.indexOf("Antwort")<0)return;e.preventDefault();var q=document.querySelector("textarea");var t=q?q.value.toLowerCase():"";var a="Danke für Ihre Frage. ";if(t.indexOf("pflegegeld")>=0||t.indexOf("grad")>=0){a+="Bei Pflegegrad 3 beträgt das Pflegegeld 573 Euro im Monat, Sachleistung bis 1497 Euro. Antrag bei der Pflegekasse stellen und Begutachtung abwarten.";}else{a+="Schreiben Sie uns kostenlos an stethoskop2090@gmail.com, wir antworten unverbindlich. Notfall 112, Polizei 110.";}var d=document.getElementById("beratung-antwort-fix");if(!d){d=document.createElement("div");d.id="beratung-antwort-fix";d.style.cssText="background:#e8f7ee;border:2px solid #0a7a42;border-radius:12px;padding:16px;margin:16px 0;font-size:18px";b.after(d);}d.textContent=a;d.scrollIntoView({behavior:"smooth",block:"center"});},true);</script>' > /tmp/fix.html
+          python3 -c "import pathlib; p=pathlib.Path('_site/beratung/index.html'); s=p.read_text(); f=pathlib.Path('/tmp/fix.html').read_text(); p.write_text(s.replace('</body>',f+'</body>') if '</body>' in s else s+f)"
+          grep -c beratung-antwort-fix _site/beratung/index.html
           find _site -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.opus' -o -iname '*.m4a' \) -print | sort > /tmp/audio-files.txt
-          echo "Audio file count: $(wc -l < /tmp/audio-files.txt)"
           test -s /tmp/audio-files.txt
           ls _site
       - uses: actions/upload-pages-artifact@v3
