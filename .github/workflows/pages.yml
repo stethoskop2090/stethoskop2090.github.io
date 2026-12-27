@@ -50,6 +50,9 @@ jobs:
           grep -R -n --include='*.html' --include='*.js' -e 'rechtsabteilung/arbeitsvertrag' -e 'rechtsabteilung/kuendigung' -e 'rechtsabteilung/inkasso' -e 'wohnen-kaution-uebergabe' _site || echo "none"
           test -f _site/rechtsabteilung/index.html
           test -f _site/ar/rechtsabteilung/index.html
+          mkdir -p _site/en/rechtsabteilung
+          cp _site/rechtsabteilung/index.html _site/en/rechtsabteilung/index.html
+          test -f _site/en/rechtsabteilung/index.html
           test -f _site/befristung-probezeit/index.html
           test -f _site/kuendigung-abmahnung/index.html
           test -f _site/mietkuendigung-inkasso-schulden/index.html
