@@ -43,6 +43,7 @@ jobs:
           find _site -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.opus' -o -iname '*.m4a' \) -print | sort > /tmp/audio-files.txt
           test -s /tmp/audio-files.txt
           ls _site
+                python3 full123_fix.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
