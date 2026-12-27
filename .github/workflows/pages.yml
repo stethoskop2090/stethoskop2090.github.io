@@ -39,8 +39,21 @@ jobs:
           fi
           echo "Remaining dead Beratung anchors:"
           grep -R -n --include='*.html' --include='*.js' -e '/#beratung' -e '"#beratung"' _site || echo "none"
+          echo "Fix Rechtsabteilung links to existing pages"
+          grep -R -l --include='*.html' --include='*.js' -e 'rechtsabteilung/arbeitsvertrag-befristung-probezeit' -e 'rechtsabteilung/kuendigung-abmahnung' -e 'rechtsabteilung/inkasso-schulden' -e 'wohnen-kaution-uebergabe' _site | tee /tmp/legal-fix-files.txt || true
+          if [ -s /tmp/legal-fix-files.txt ]; then
+            while IFS= read -r f; do
+              sed -i 's|/rechtsabteilung/arbeitsvertrag-befristung-probezeit/|/befristung-probezeit/|g; s|/rechtsabteilung/kuendigung-abmahnung/|/kuendigung-abmahnung/|g; s|/rechtsabteilung/inkasso-schulden/|/mietkuendigung-inkasso-schulden/|g; s|/wohnen-kaution-uebergabe/|/kaution-zurueck-uebergabe/|g' "$f"
+            done < /tmp/legal-fix-files.txt
+          fi
+          echo "Remaining broken legal links:"
+          grep -R -n --include='*.html' --include='*.js' -e 'rechtsabteilung/arbeitsvertrag' -e 'rechtsabteilung/kuendigung' -e 'rechtsabteilung/inkasso' -e 'wohnen-kaution-uebergabe' _site || echo "none"
           test -f _site/rechtsabteilung/index.html
           test -f _site/ar/rechtsabteilung/index.html
+          test -f _site/befristung-probezeit/index.html
+          test -f _site/kuendigung-abmahnung/index.html
+          test -f _site/mietkuendigung-inkasso-schulden/index.html
+          test -f _site/kaution-zurueck-uebergabe/index.html
           echo "Lesson and style files inside _site:"
           find _site -type f \( -iname '*lesson*' -o -iname '*.css' \) -print | sort | head -100 || true
           echo "Lesson/style markers in index.html:"
