@@ -37,6 +37,7 @@ def main():
         s = re.sub(r'(rel="canonical" href="https://stethoskop2090\.dynv6\.net/zertifizierte-fortbildungen/)[^"]*(")',
                    lambda m: m.group(1)+c["section"]+"/"+c["id"]+"/"+m.group(2), s, count=1)
         s = re.sub(r"<h1>[^<]*</h1>", f"<h1>{title}</h1>", s, count=1)
+        s = re.sub(r"(STETHOSKOP AKADEMIE \u00b7 )[^<]*", lambda m: m.group(1)+title, s, count=1)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(s,encoding="utf-8")
     # Karten in Bereichsseiten + Neu-Block auf Akademie-Startseite
@@ -64,9 +65,20 @@ def main():
         root_page.write_text(s,encoding="utf-8")
     # Kopfzahlen auf der Website aktualisieren
     repl = [("1.000 Pflege-Kurse","1.004 Pflege-Kurse"),("1.000 Kurse","1.004 Kurse"),
+            ("1.000 Kursen","1.004 Kursen"),
             ("1.000 kostenlosen Kursen","1.004 kostenlosen Kursen"),
-            ("1.000 kostenlose Kurse","1.004 kostenlose Kurse"),
-            ("5.000 Lektionen","5.020 Lektionen"),("10.080 Fragen","10.120 Fragen")]
+            ("1.000 kostenlosen Kurse","1.004 kostenlosen Kurse"),("1.000 kostenlose Kurse","1.004 kostenlose Kurse"),
+            ("1.000 kostenlose Pflege-Kurse","1.004 kostenlose Pflege-Kurse"),
+            ("1.000 kostenlose Online-Kurse","1.004 kostenlose Online-Kurse"),
+            ("1.000 free courses","1.004 free courses"),
+            ("1.000 دورة","1.004 دورة"),("1.000 كورس","1.004 كورس"),("الـ1.000","الـ1.004"),
+            ("<b>1.000</b>","<b>1.004</b>"),("<b>5.000</b>","<b>5.020</b>"),
+            ("<b>10.080</b>","<b>10.120</b>"),
+            ("5.000 Lektionen","5.020 Lektionen"),("10.080 Fragen","10.120 Fragen"),
+            ("10.080 Testfragen","10.120 Testfragen"),
+            ("250 je Bereich","251 je Bereich"),("250 في كل قسم","251 في كل قسم"),
+            ("(250 في","(251 في"),("104 per area","251 per area"),
+            ("1.000%20kostenlose","1.004%20kostenlose")]
     for p in ROOT.rglob("*"):
         if p.suffix.lower() in (".html",".js",".txt",".xml") and p.is_file():
             try: t = p.read_text(encoding="utf-8")
