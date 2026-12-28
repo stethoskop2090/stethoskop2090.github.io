@@ -44,6 +44,7 @@ jobs:
           test -s /tmp/audio-files.txt
           ls _site
                 python3 full123_fix.py
+          python3 full124_bear.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
